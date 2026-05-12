@@ -40,7 +40,36 @@ if uploaded_file:
 
         st.subheader("Dataset Columns")
 
-        st.dataframe(df.columns)
+        st.markdown("## 📂 Dataset Columns")
+
+        search = st.text_input("Search Column")
+
+        filtered_columns = [
+        col for col in df.columns
+            if search.lower() in col.lower()
+        ]
+
+        cols = st.columns(3)
+
+        for i, col in enumerate(filtered_columns):
+
+            cols[i % 3].markdown(
+            f"""
+            <div style="
+                padding:12px;
+                border-radius:10px;
+                background-color:#1e1e1e;
+                margin-bottom:10px;
+                text-align:center;
+                font-weight:bold;
+                color:white;
+                border:1px solid #444;
+                    ">
+                        {col}
+                    </div>
+                    """,
+                    unsafe_allow_html=True
+                )
 
     with tab2:
 
